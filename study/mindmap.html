@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{var _l=localStorage.getItem('ruthLang');if(_l)document.documentElement.setAttribute('data-lang',_l);}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นางรูธ</title>
+<style>
+  :root{ --bg:#0f1115; --card:#181b22; --card2:#1f232c; --ink:#e9edf3; --muted:#9aa4b2; --line:#2a2f3a; --gold:#e8c46a; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Sukhumvit Set","Thonburi","Segoe UI",sans-serif;padding:40px 20px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:30px;text-align:center}
+  .sub{color:var(--muted);text-align:center;margin:6px 0 26px}
+
+  .flow{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .fl-chip{border:1px solid var(--a);color:var(--a);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;background:color-mix(in srgb, var(--a) 12%, transparent)}
+  .fl-arrow{color:var(--muted)}
+  .fl-note{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:30px}
+
+  .root{width:fit-content;margin:0 auto;background:linear-gradient(135deg,#2a2412,#1f232c);border:1px solid rgba(232,196,106,.5);
+    border-radius:16px;padding:14px 34px;text-align:center;position:relative;z-index:2}
+  .root .t{font-size:22px;font-weight:700;color:var(--gold)}
+  .root .d{color:var(--muted);font-size:13.5px}
+  .trunk{width:2px;height:26px;background:var(--line);margin:0 auto}
+  .spine{height:2px;background:var(--line);margin:0 8%;position:relative;top:0}
+
+  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:0;padding-top:26px;position:relative}
+  .map::before{content:'';position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--line)}
+  .branch{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:14px;padding:16px;position:relative}
+  .branch::before{content:'';position:absolute;top:-26px;left:50%;width:2px;height:26px;background:var(--line)}
+  .ch-num{color:var(--a);font-weight:800;font-size:13px;letter-spacing:.1em}
+  .ch-title{font-weight:700;font-size:17.5px;margin:2px 0 6px}
+  .ch-kw{color:var(--muted);font-size:12.5px;border-left:3px solid var(--a);padding-left:8px;margin-bottom:8px}
+  .ch-arc{color:#cdd4dd;font-size:13.5px;background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+
+  .scene{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card2);overflow:hidden}
+  .scene summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:64px}
+  .scene summary::after{content:'+';position:absolute;right:12px;top:8px;color:var(--muted);font-size:17px}
+  .scene[open] summary::after{content:'−'}
+  .scene summary:hover{background:rgba(255,255,255,.04)}
+  .scene .ref{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;margin-right:6px}
+  .scene .body{padding:2px 12px 12px;font-size:14px;color:#cdd4dd}
+  .verse{border-left:3px solid var(--a);padding:6px 10px;margin:10px 0;color:var(--ink);background:rgba(255,255,255,.03);border-radius:0 8px 8px 0;font-size:13.5px}
+  .vref{color:var(--muted);font-size:12px}
+  .chips{margin-top:8px}
+  .chip{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 3px 0 0}
+  .themes{margin-top:6px}
+  .theme{display:inline-block;color:var(--a);border:1px solid color-mix(in srgb, var(--a) 45%, transparent);border-radius:999px;padding:2px 10px;font-size:11.5px;margin:2px 3px 0 0}
+  .hook{margin-top:12px;background:color-mix(in srgb, var(--a) 10%, transparent);border:1px solid color-mix(in srgb, var(--a) 35%, transparent);
+    border-radius:10px;font-size:13.5px;overflow:hidden}
+  .hook summary{cursor:pointer;list-style:none;padding:10px 12px;color:var(--a);font-weight:700;font-size:12px;
+    letter-spacing:.08em;position:relative;padding-right:64px}
+  .hook summary::after{content:'+';position:absolute;right:12px;top:7px;font-size:16px;font-weight:600}
+  .hook[open] summary::after{content:'−'}
+  .hook summary:hover{background:color-mix(in srgb, var(--a) 14%, transparent)}
+  .hook-body{padding:0 12px 11px}
+
+  h2{font-size:20px;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .conns{list-style:none}
+  .conns li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;color:#cdd4dd;font-size:14.5px}
+  .conns li:last-child{border-bottom:none}
+  .dotc{position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%}
+  .footer{color:var(--muted);font-size:13px;margin-top:34px;text-align:center}
+  .tools{text-align:center;margin:18px 0 4px}
+  .tools button{cursor:pointer;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit;margin:0 5px;vertical-align:middle}
+  .tools button:hover{border-color:var(--gold);color:var(--gold)}
+  .tools button svg{width:20px;height:20px;display:block}
+  #toggle-all .ic-close{display:none}
+  #toggle-all.all-open .ic-open{display:none}
+  #toggle-all.all-open .ic-close{display:block}
+
+  .mag{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:7px;
+    color:var(--muted);cursor:pointer;padding:0}
+  .mag:hover{color:var(--a);background:rgba(255,255,255,.1)}
+  .mag svg{width:16px;height:16px;display:block}
+
+  #present{position:fixed;inset:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;
+    border:0;padding:0;background:transparent;color:var(--ink);font:inherit}
+  #present[open]{display:flex;align-items:center;justify-content:center}
+  #present::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .p-inner{width:min(1100px,calc(100vw - 32px));max-height:88vh;overflow-y:auto;background:var(--card);
+    border:1px solid var(--line);border-top:5px solid var(--a);border-radius:20px;
+    padding:clamp(28px,4.5vw,56px) clamp(24px,5vw,68px)}
+  .p-ctx{color:var(--a);font-weight:700;font-size:clamp(15px,1.7vw,21px);letter-spacing:.04em;margin-bottom:12px}
+  .p-title{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.4;margin-bottom:20px}
+  .p-title .ref{font-family:ui-monospace,Menlo,monospace;font-size:.62em;margin-right:12px}
+  .present-scale{font-size:clamp(20px,2.6vw,30px);line-height:1.8;color:var(--ink)}
+  .present-scale p{margin:0 0 14px}
+  .present-scale .verse{border-left:6px solid var(--a);padding:16px 24px;margin:26px 0;color:var(--ink);
+    background:rgba(255,255,255,.04);border-radius:0 14px 14px 0;font-size:clamp(21px,2.7vw,31px);line-height:1.75}
+  .present-scale .vref{color:var(--muted);font-size:.6em}
+  .present-scale .chips{margin-top:24px}
+  .present-scale .chip{font-size:18px;padding:6px 18px;margin:4px 6px 0 0}
+  .present-scale .themes{margin-top:14px}
+  .present-scale .theme{font-size:18px;padding:6px 18px;margin:4px 6px 0 0}
+  .p-close{position:absolute;top:16px;right:20px;width:56px;height:56px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(24,27,34,.85);color:var(--ink);font-size:32px;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .p-close:hover{border-color:var(--gold);color:var(--gold)}
+  .p-nav{position:absolute;top:50%;transform:translateY(-50%);width:58px;height:76px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(24,27,34,.85);color:var(--ink);font-size:44px;line-height:1;
+    cursor:pointer;z-index:2}
+  .p-nav:hover{border-color:var(--gold);color:var(--gold)}
+  .p-prev{left:14px}
+  .p-next{right:14px}
+  /* ---- language modes: th | en | both (interlinear) ---- */
+  html[data-lang="th"] .en{display:none !important}
+  html[data-lang="en"] .th{display:none !important}
+  html[data-lang="both"] .en{display:block;color:var(--muted);font-style:italic;
+    font-size:.92em;line-height:1.5;margin-top:3px}
+  html[data-lang="both"] .chip .en,
+  html[data-lang="both"] .theme .en,
+  html[data-lang="both"] .vref .en,
+  html[data-lang="both"] .ref .en{display:inline;margin:0;font-style:normal}
+  html[data-lang="both"] .chip .en::before,
+  html[data-lang="both"] .theme .en::before,
+  html[data-lang="both"] .vref .en::before,
+  html[data-lang="both"] .ref .en::before{content:' · ';opacity:.55}
+  html[data-lang="both"] h1 .en{font-size:.5em;margin-top:4px}
+  html[data-lang="both"] .present-scale .en{font-size:.86em;margin-top:8px}
+  html[data-lang="both"] .p-title .en{font-size:.5em;margin-top:8px}
+  html[data-lang="en"] .scene summary .ref,
+  html[data-lang="both"] .scene summary .ref{display:inline-block}
+
+  #lang{position:fixed;top:16px;right:18px;z-index:40;display:flex;gap:4px;padding:4px;
+    background:rgba(24,27,34,.9);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(8px)}
+  #lang button{cursor:pointer;background:transparent;border:0;color:var(--muted);font-family:inherit;
+    font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;line-height:1}
+  #lang button:hover{color:var(--ink)}
+  #lang button.on{background:var(--gold);color:#171310}
+  @media (max-width:620px){ #lang{top:10px;right:10px} #lang button{padding:5px 10px;font-size:12px} body{padding-top:64px} }
+
+  @media (max-width:960px){ .map{grid-template-columns:repeat(2,1fr)} .map::before{left:25%;right:25%} }
+  @media (max-width:760px){ .p-nav{top:auto;bottom:14px;transform:none;width:56px;height:56px;font-size:30px;border-radius:50%}
+    .p-prev{left:18px} .p-next{right:18px} .p-inner{max-height:76vh} }
+  @media (max-width:620px){ .map{grid-template-columns:1fr} .map::before{display:none} .branch::before{display:none} }
+
+  /* back to hub */
+  .back-home{display:inline-flex;align-items:center;gap:7px;margin:0 0 20px;padding:6px 15px;border-radius:999px;
+    font-size:13.5px;line-height:1.4;text-decoration:none;color:var(--muted);background:var(--card);
+    border:1px solid var(--line);transition:color .2s,border-color .2s,background .2s}
+  .back-home:hover{color:var(--gold,#e8c46a);border-color:rgba(232,196,106,.5);background:var(--card2)}
+</style>
+</head>
+<body>
+<div id="lang" role="group" aria-label="ภาษา / Language">
+  <button type="button" data-l="th" onclick="setLang('th')">ไทย</button>
+  <button type="button" data-l="en" onclick="setLang('en')">EN</button>
+  <button type="button" data-l="both" onclick="setLang('both')">ไทย+EN</button>
+</div>
+<main class="wrap">
+  <a class="back-home" href="../">← กลับหน้าหลัก</a>
+  <h1><span class="th">นางรูธ</span><span class="en">Ruth</span></h1>
+  <p class="sub"><span class="th">โครงเรื่องทั้ง 4 บท · ฉากสำคัญ · ข้อทอง · ตัวละคร · เส้นเชื่อมโยงข้ามบท (ฉบับมาตรฐาน THSV11)</span><span class="en">All 4 chapters · key scenes · key verses · characters · cross-chapter echoes (THSV11 / BSB)</span></p>
+
+  <div class="flow"><span class="fl-chip" style="--a:#e5707e"><span class="th">บท 1 · ว่างเปล่า</span><span class="en">Ch 1 · Empty</span></span> <span class="fl-arrow">→</span> <span class="fl-chip" style="--a:#e3b341"><span class="th">บท 2 · เมตตา</span><span class="en">Ch 2 · Kindness</span></span> <span class="fl-arrow">→</span> <span class="fl-chip" style="--a:#b48be3"><span class="th">บท 3 · กล้าขอ</span><span class="en">Ch 3 · Bold Request</span></span> <span class="fl-arrow">→</span> <span class="fl-chip" style="--a:#36c08b"><span class="th">บท 4 · บริบูรณ์</span><span class="en">Ch 4 · Fullness</span></span></div>
+  <div class="fl-note"><span class="th">เส้นทางของเรื่อง: จากว่างเปล่า (1:21) สู่บริบูรณ์ (4:15) — ผ่านความรักมั่นคงที่ลงมือทำ</span><span class="en">The arc: from empty (1:21) to full (4:15) — through steadfast love that acts</span></div>
+
+  <div class="root"><div class="t"><span class="th">นางรูธ</span><span class="en">Ruth</span></div>
+    <div class="d"><span class="th">เรื่องราวแห่งความรักมั่นคง (เฮเสด) และการไถ่</span><span class="en">A story of steadfast love (hesed) and redemption</span></div></div>
+  <div class="trunk"></div>
+
+  <div class="tools">
+    <button type="button" id="toggle-all" title="เปิดทุกฉาก" aria-label="เปิดทุกฉาก" onclick="toggleAll()"><span class="ic-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg></span><span class="ic-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg></span></button>
+  </div>
+
+  <div class="map">
+<div class="branch" style="--a:#e5707e">
+  <div class="ch-head">
+    <div class="ch-num"><span class="th">บทที่ 1</span><span class="en">Chapter 1</span></div>
+    <div class="ch-title"><span class="th">ว่างเปล่า — การเดินทางกลับบ้าน</span><span class="en">Empty — The Journey Home</span></div>
+    <div class="ch-kw"><span class="th">คำหลัก: กลับ (ฮีบรู "ชูบ" — ซ้ำราว 12–13 ครั้งในบทนี้: 1:6, 7, 8, 10, 11, 12, 15, 16, 21, 22)</span><span class="en">Key word: return (Hb. shuv — about 12–13x in this chapter: 1:6, 7, 8, 10, 11, 12, 15, 16, 21, 22)</span></div>
+  </div>
+  <div class="ch-arc"><span class="th">จากเต็มบริบูรณ์สู่ว่างเปล่า: ครอบครัวหนีกันดารอาหารจากเบธเลเฮม ("บ้านขนมปัง" ที่ไม่มีขนมปัง) ไปโมอับ แล้วสูญเสียทุกอย่าง นาโอมีจึงเดินทาง "กลับ" บ้านอย่างขมขื่นในฐานะหญิงม่ายมือเปล่า แต่พระเจ้าทรงแนบของขวัญที่นางยังมองไม่เห็นมาด้วย — รูธผู้สัตย์ซื่อ และต้นฤดูเกี่ยวข้าวบาร์เลย์ที่เพิ่งเริ่มต้น</span><span class="en">From full to empty: a family runs from famine in Bethlehem ("house of bread" with no bread) to Moab, and there loses everything. Naomi walks the long road home a bitter, empty-handed widow — yet God has quietly tucked two gifts into her journey that she cannot yet see: faithful Ruth at her side, and a barley harvest just beginning.</span></div>
+  <details class="scene">
+  <summary><span class="ref" style="color:#e5707e">1:1-5</span> <span class="th">หนีกันดารอาหาร — สูญเสียทุกสิ่งที่โมอับ</span><span class="en">Fleeing the Famine — Losing Everything in Moab</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">ในสมัยผู้วินิจฉัย (ยุควุ่นวายที่อิสราเอลยังไม่มีกษัตริย์) เกิดกันดารอาหารในเบธเลเฮม ครอบครัวเอลีเมเลคจึงย้ายไปโมอับ การไป "อาศัยชั่วคราว" ยืดเป็นสิบปี เอลีเมเลคตาย ลูกชายสองคนแต่งงานกับหญิงโมอับแล้วตายตามโดยไม่มีลูก นาโอมีเหลือตัวคนเดียว — ไม่มีสามี ไม่มีลูก และในสายตาคนสมัยนั้นคือไม่มีอนาคต</span><span class="en">In the days of the judges — a chaotic time when Israel had no king — famine struck Bethlehem, so Elimelech's family moved to Moab. A short stay stretched into ten years: Elimelech died, his two sons married Moabite women and then died childless. Naomi was left alone — no husband, no sons, and by the reckoning of her day, no future.</span></p>
+    <div class="verse"><span class="th">“แล้วมาห์โลนและคิลิโอนก็ตาย เหลือแต่นาโอมีที่ต้องอยู่อย่างไม่มีสามีและบุตรชายทั้งสอง”</span><span class="en">“both Mahlon and Chilion also died, and Naomi was left without her two sons and without her husband”</span> <span class="vref">— <span class="th">1:5</span><span class="en">Ruth 1:5</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">เอลีเมเลค</span><span class="en">Elimelech</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">มาห์โลน</span><span class="en">Mahlon</span></span> <span class="chip"><span class="th">คิลิโอน</span><span class="en">Chilion</span></span> <span class="chip"><span class="th">โอรปาห์</span><span class="en">Orpah</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">กันดารอาหารและการอพยพ</span><span class="en">famine and migration</span></span> <span class="theme"><span class="th">ความตายและการสูญเสียซ้ำซ้อน</span><span class="en">death and repeated loss</span></span> <span class="theme"><span class="th">ออกนอกแผ่นดินแห่งพระสัญญา</span><span class="en">leaving the promised land</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e5707e">1:6-14</span> <span class="th">ตัดสินใจกลับบ้าน — นาโอมีปล่อยมือลูกสะใภ้</span><span class="en">The Decision to Go Home — Naomi Releases Her Daughters-in-Law</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">นาโอมีได้ยินว่าพระยาห์เวห์ทรงเยี่ยมเยียนประชากรและประทานอาหาร จึงลุกขึ้นกลับเบธเลเฮม ระหว่างทางนางขอร้องลูกสะใภ้ทั้งสองให้กลับไปบ้านแม่ของตน พร้อมอวยพรด้วย "ความรักมั่นคง" (เฮเสด — ความรักแบบพันธสัญญาที่ไม่ทอดทิ้งกัน) นางเชื่อว่าตัวเองแก่เกินกว่าจะให้อนาคตแก่พวกเธอได้ และมองว่าพระหัตถ์พระเจ้ากำลังลงโทษนาง โอรปาห์จูบลากลับไป แต่รูธยัง "เกาะ" แม่สามีแน่น (คำเดียวกับสามี "ผูกพัน" กับภรรยาในปฐมกาล 2:24)</span><span class="en">Naomi hears that the Lord has visited His people with food, so she sets out for Bethlehem. On the road she urges both daughters-in-law to go back to their mothers' homes, blessing them with "loving devotion" (hesed — covenant kindness that refuses to abandon). Convinced she is too old to give them a future and that God's hand is against her, she lets them go. Orpah kisses her goodbye, but Ruth clings to her (the same word used of a husband holding fast to his wife in Genesis 2:24).</span></p>
+    <div class="verse"><span class="th">“ขอพระยาห์เวห์ทรงสำแดงความรักมั่นคงต่อเจ้า”</span><span class="en">“May the Lord show you loving devotion”</span> <span class="vref">— <span class="th">1:8</span><span class="en">Ruth 1:8</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">โอรปาห์</span><span class="en">Orpah</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">การกลับบ้าน</span><span class="en">returning home</span></span> <span class="theme"><span class="th">ความรักมั่นคง (เฮเสด)</span><span class="en">covenant kindness (hesed)</span></span> <span class="theme"><span class="th">ทางแยกของการตัดสินใจ</span><span class="en">a crossroads of decision</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e5707e">1:15-18</span> <span class="th">คำสาบานของรูธ — พระเจ้าของแม่คือพระเจ้าของลูก</span><span class="en">Ruth's Vow — Your God Will Be My God</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">เมื่อนาโอมีชี้ให้ตามพี่สะใภ้กลับไปหา "พระของเขา" รูธกลับประกาศคำมั่นที่งดงามที่สุดตอนหนึ่งในพระคัมภีร์: แม่ไปไหนลูกไปด้วย ชนชาติของแม่จะเป็นชนชาติของลูก พระเจ้าของแม่จะเป็นพระเจ้าของลูก และสาบานในพระนามพระยาห์เวห์เอง นี่ไม่ใช่แค่ความกตัญญูต่อแม่สามี แต่คือการหันจากพระของโมอับมาวางใจพระเจ้าเที่ยงแท้อย่างสิ้นเชิง — ถ้อยคำของนางสะท้อนสูตรพันธสัญญา "เราจะเป็นพระเจ้าของเจ้า เจ้าจะเป็นประชากรของเรา"</span><span class="en">When Naomi points her toward her sister-in-law who has gone back to "her gods," Ruth answers with one of the most beautiful pledges in all of Scripture: where you go I will go, your people will be my people, your God will be my God — sworn in the name of the Lord Himself. This is far more than loyalty to a mother-in-law; it is a wholehearted turn from the gods of Moab to the true God. Her words echo the covenant formula, "I will be your God, and you will be my people."</span></p>
+    <div class="verse"><span class="th">“ชนชาติของแม่จะเป็นชนชาติของลูก และพระเจ้าของแม่ก็จะเป็นพระเจ้าของลูก”</span><span class="en">“your people will be my people, and your God will be my God”</span> <span class="vref">— <span class="th">1:16</span><span class="en">Ruth 1:16</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ความสัตย์ซื่อแบบพันธสัญญา</span><span class="en">covenant faithfulness</span></span> <span class="theme"><span class="th">การกลับใจมาหาพระเจ้าเที่ยงแท้</span><span class="en">turning to the true God</span></span> <span class="theme"><span class="th">คนต่างชาติถูกรับเข้าครอบครัวของพระเจ้า</span><span class="en">an outsider welcomed in</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e5707e">1:19-22</span> <span class="th">ถึงเบธเลเฮม — "จงเรียกฉันว่ามารา"</span><span class="en">Arriving in Bethlehem — "Call Me Mara"</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">ทั้งสองมาถึงเบธเลเฮม ทั้งเมืองแตกตื่น: "นี่น่ะหรือนาโอมี?" นาโอมี (ชื่อแปลว่า "ชื่นบาน") ขอให้เรียกนางว่า "มารา" (แปลว่า "ขมขื่น") เพราะเชื่อว่าพระเจ้าทรงทำให้นางกลับมาตัวเปล่า — คำบ่นที่จริงใจแต่ยังมองไม่เห็นแผนของพระเจ้า ผู้เล่าเรื่องปิดฉากด้วยประกายความหวังสองอย่างที่นาโอมียังไม่รู้ค่า: รูธชาวโมอับยืนอยู่ข้างนาง และเป็นต้นฤดูเกี่ยวข้าวบาร์เลย์พอดี</span><span class="en">The two women reach Bethlehem and the whole town is stirred: "Can this be Naomi?" Naomi (whose name means "pleasant") asks to be called "Mara" ("bitter"), because she believes God has brought her home with nothing — an honest lament that still cannot see what God is doing. The narrator closes with two quiet signs of hope Naomi does not yet value: Ruth the Moabitess standing beside her, and the barley harvest just beginning.</span></p>
+    <div class="verse"><span class="th">“ฉันมีทุกอย่างครบบริบูรณ์ พระยาห์เวห์ทรงพาฉันกลับมาตัวเปล่า”</span><span class="en">“I went away full, but the Lord has brought me back empty”</span> <span class="vref">— <span class="th">1:21</span><span class="en">Ruth 1:21</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">พวกผู้หญิงชาวเบธเลเฮม</span><span class="en">the women of Bethlehem</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ความขมขื่นที่กล้าพูดตรงต่อพระเจ้า</span><span class="en">bitterness spoken honestly to God</span></span> <span class="theme"><span class="th">ว่างเปล่าที่กำลังจะถูกเติมเต็ม</span><span class="en">emptiness about to be filled</span></span> <span class="theme"><span class="th">ประกายความหวัง — ฤดูเกี่ยวข้าวเริ่มต้น</span><span class="en">a glimmer of hope — harvest begins</span></span></div>
+  </div>
+</details>
+  <details class="hook">
+    <summary><span class="th">หัวใจหลัก</span><span class="en">Big Idea</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+    <div class="hook-body"><span class="th">เมื่อชีวิตพาเรากลับบ้านมือเปล่า พระเจ้าไม่ได้ทอดทิ้งเรา — พระองค์กำลังเริ่มฤดูเก็บเกี่ยวแห่งพระคุณอย่างเงียบๆ อยู่ข้างเราแล้ว</span><span class="en">When life brings us home empty-handed, God has not abandoned us — He is already quietly starting a harvest of grace right beside us.</span></div>
+  </details>
+</div>
+<div class="branch" style="--a:#e3b341">
+  <div class="ch-head">
+    <div class="ch-num"><span class="th">บทที่ 2</span><span class="en">Chapter 2</span></div>
+    <div class="ch-title"><span class="th">ความเมตตากลางทุ่งนา — รูธพบโบอาส</span><span class="en">Kindness in the Harvest Field — Ruth Meets Boaz</span></div>
+    <div class="ch-kw"><span class="th">คำหลัก: เก็บข้าวตก (ปรากฏซ้ำตลอดบท: 2:2, 3, 7, 8, 15–19, 23)</span><span class="en">Key word: glean (Hb. laqat — recurring right through the chapter: 2:2, 3, 7, 8, 15–19, 23)</span></div>
+  </div>
+  <div class="ch-arc"><span class="th">จากมือเปล่าในบทที่ 1 รูธออกไปเก็บข้าวตกเพื่อเลี้ยงแม่สามี และ "เผอิญ" เข้าไปในนาของโบอาส ญาติของเอลีเมเลค — ความบังเอิญที่แท้จริงคือการทรงนำของพระเจ้า โบอาสให้ความเมตตาเกินหน้าที่ ทั้งการปกป้อง อาหาร และข้าวที่จงใจทิ้งไว้ให้ จนรูธกลับบ้านพร้อมข้าวเต็มมือ และนาโอมีที่เคยขมขื่นเริ่มมองเห็นว่าความรักมั่นคงของพระเจ้าไม่เคยขาดไป เพราะโบอาสเป็น "ญาติสนิท" ผู้มีสิทธิ์ไถ่ครอบครัวได้</span><span class="en">Empty-handed after chapter 1, Ruth goes out to glean so she can feed her mother-in-law, and she "just happens" to end up in the field of Boaz, a relative of Elimelech — what looks like coincidence is really God quietly leading. Boaz shows kindness far beyond duty: protection, food, and grain deliberately left for her, so Ruth comes home with her hands full, and bitter Naomi begins to see that God's steadfast love has never run out — because Boaz is a "close relative," one who has the right to redeem the family.</span></div>
+  <details class="scene">
+  <summary><span class="ref" style="color:#e3b341">2:1-3</span> <span class="th">"เผอิญ" เข้าไปในนาของโบอาส</span><span class="en">"Happening" to Come to the Field of Boaz</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">ผู้เล่าแนะนำโบอาส ญาติข้างสามีของนาโอมี เป็นคนมีชื่อเสียงและมั่งมี รูธขออนุญาตออกไปเก็บข้าวตก (สิทธิ์ตามธรรมบัญญัติที่ให้คนจน แม่ม่าย และคนต่างด้าวเก็บข้าวที่คนเกี่ยวทำตกไว้ในนา) แล้วนางก็ "เผอิญ" เข้าไปในนาของโบอาสพอดี — ผู้เล่าจงใจพูดแบบนี้ให้เราเห็นว่าไม่มีอะไรบังเอิญเลย พระเจ้ากำลังทรงนำอยู่เบื้องหลังโดยไม่ปรากฏพระองค์</span><span class="en">The narrator introduces Boaz, a relative on Naomi's husband's side, a prominent man of noble character. Ruth asks permission to go and glean — the law's provision letting the poor, widows, and foreigners gather what the harvesters drop — and she "happens" to arrive in the field of Boaz. The narrator says it that way on purpose, so we see there is no chance at all: God is directing everything from behind the scenes without ever stepping onstage.</span></p>
+    <div class="verse"><span class="th">“เผอิญเข้าไปในนาของโบอาส ซึ่งเป็นคนตระกูลเดียวกับเอลีเมเลค”</span><span class="en">“she happened to come to the part of the field belonging to Boaz, who was from the clan of Elimelech”</span> <span class="vref">— <span class="th">2:3</span><span class="en">Ruth 2:3</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">โบอาส (ถูกแนะนำ)</span><span class="en">Boaz (introduced)</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">การทรงนำของพระเจ้าในเรื่องธรรมดา</span><span class="en">God's hand in ordinary events</span></span> <span class="theme"><span class="th">ความขยันและความริเริ่มของรูธ</span><span class="en">Ruth's initiative and hard work</span></span> <span class="theme"><span class="th">ธรรมบัญญัติเรื่องเก็บข้าวตกเพื่อคนจน</span><span class="en">Gleaning laws for the poor</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e3b341">2:4-13</span> <span class="th">โบอาสพบรูธ — คำอวยพรใต้ร่มพระบารมี</span><span class="en">Boaz Meets Ruth — A Blessing Under God's Wings</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสมาถึงนา ทักทายคนงานในพระนามพระยาห์เวห์ และสังเกตเห็นหญิงสาวแปลกหน้า เมื่อรู้ว่าเป็นรูธชาวโมอับที่ตามนาโอมีมา เขาก็ให้เกินที่นางขอ: ให้อยู่ในนานี้ ให้อยู่ใกล้พวกสาวใช้ สั่งห้ามพวกหนุ่มแตะต้อง และให้ดื่มน้ำได้ รูธซบหน้าลงถึงดินถามว่าทำไมคนต่างด้าวอย่างนางจึงได้รับความโปรดปราน โบอาสตอบด้วยคำอวยพรที่เป็นหัวใจของทั้งเล่ม: ขอพระเจ้าที่นางเข้ามาลี้ภัยอยู่ใต้ร่มปีกของพระองค์ประทานบำเหน็จบริบูรณ์</span><span class="en">Boaz arrives, greets his workers in the name of the Lord, and notices the unfamiliar young woman. Learning she is the Moabitess who came back with Naomi, he gives far more than she asked: stay in this field, keep near my servant girls, the young men are ordered not to touch you, drink freely from our jars. Ruth bows to the ground and asks why a foreigner should find such favour, and Boaz answers with the blessing that lies at the heart of the whole book — may the God under whose wings she has taken refuge repay her richly.</span></p>
+    <div class="verse"><span class="th">“ซึ่งเจ้าเข้ามาพึ่งพระบารมีของพระองค์นั้น ประทานบำเหน็จบริบูรณ์แก่เจ้า”</span><span class="en">“may you receive a rich reward from the Lord, the God of Israel, under whose wings you have taken refuge”</span> <span class="vref">— <span class="th">2:12</span><span class="en">Ruth 2:12</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">คนใช้ผู้ควบคุมคนเกี่ยวข้าว</span><span class="en">the foreman of the harvesters</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ความเมตตาต่อคนต่างด้าว</span><span class="en">Kindness shown to a foreigner</span></span> <span class="theme"><span class="th">การลี้ภัยใต้ปีกของพระเจ้า</span><span class="en">Taking refuge under God's wings</span></span> <span class="theme"><span class="th">ชื่อเสียงความดีของรูธไปถึงหูโบอาสแล้ว</span><span class="en">Ruth's good name already known to Boaz</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e3b341">2:14-16</span> <span class="th">ที่โต๊ะอาหาร — เมตตาเกินหน้าที่</span><span class="en">At the Table — Kindness Beyond Duty</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสเชิญรูธนั่งกินข้าวกับคนงานของเขาเอง ส่งข้าวคั่วให้จนนางอิ่มและมีเหลือ แล้วยังสั่งคนหนุ่มลับหลังนางให้ปล่อยนางเก็บระหว่างฟ่อนข้าว และให้จงใจดึงข้าวออกจากฟ่อนทิ้งไว้ให้นางเก็บ — ทั้งหมดนี้เกินกว่าที่ธรรมบัญญัติกำหนดมาก โบอาสไม่ได้แค่ทำตามกฎ แต่สำแดงน้ำใจแบบเดียวกับพระเจ้า คือให้อย่างล้นเหลือและถนอมศักดิ์ศรีของผู้รับ</span><span class="en">Boaz invites Ruth to eat with his own workers and passes her roasted grain until she is full with some left over; then, behind her back, he tells his young men to let her glean among the sheaves and even to pull stalks out of the bundles on purpose for her to find. All of this goes far past what the law required. Boaz is not merely keeping the rules — he is showing the very heart of God: giving generously while guarding the dignity of the one receiving.</span></p>
+    <div class="verse"><span class="th">“จงพยายามดึงข้าวออกจากฟ่อนทิ้งไว้ให้นางเก็บบ้าง อย่าว่านางเลย”</span><span class="en">“pull out for her some stalks from the bundles and leave them for her to gather. Do not rebuke her.”</span> <span class="vref">— <span class="th">2:16</span><span class="en">Ruth 2:16</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">พวกคนเกี่ยวข้าว/ชายหนุ่ม</span><span class="en">the harvesters / young men</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ความเมตตาที่เกินกว่าหน้าที่ตามกฎ</span><span class="en">Kindness that goes beyond the rules</span></span> <span class="theme"><span class="th">การให้ที่รักษาศักดิ์ศรีผู้รับ</span><span class="en">Giving that protects dignity</span></span> <span class="theme"><span class="th">โบอาสเป็นภาพสะท้อนพระทัยพระเจ้า</span><span class="en">Boaz reflecting God's own heart</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#e3b341">2:17-23</span> <span class="th">กลับบ้านมือเต็ม — นาโอมีเห็นแผนของพระเจ้า</span><span class="en">Home with Full Hands — Naomi Sees God at Work</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">รูธฟาดข้าวได้ประมาณ 10 กิโลกรัมในวันเดียว (มากผิดปกติ — เสบียงหลายสัปดาห์สำหรับสองคน) แล้วยังเอาอาหารที่เหลือมาให้แม่สามีด้วย นาโอมีตกใจถามว่าไปเก็บที่ไหน พอได้ยินชื่อโบอาสก็ระเบิดคำสรรเสริญ: ความรักมั่นคง (เฮเสด — ความเมตตาซื่อสัตย์ตามพันธสัญญา) ของพระเจ้าไม่เคยขาด และเปิดเผยกุญแจของเรื่อง: โบอาสเป็น "ญาติสนิท" คือญาติผู้มีสิทธิ์ไถ่ที่ดินและสืบครอบครัวแทนผู้ตาย หญิงที่เคยบอกให้เรียกตนว่า "มารา" เริ่มมีความหวังอีกครั้ง</span><span class="en">Ruth beats out about an ephah of barley — roughly 10 kilos, an astonishing haul, weeks of food for two women — and still brings her mother-in-law the leftovers from her meal. Naomi is startled and asks where she gleaned; at the name of Boaz she bursts into praise: God's steadfast love (hesed — faithful covenant kindness) has never failed. Then she reveals the key to the whole story: Boaz is a "close relative," a kinsman with the right to redeem the land and carry on the family line. The woman who once said to call her "Mara" begins to hope again.</span></p>
+    <div class="verse"><span class="th">“ความรักมั่นคงของพระเจ้าไม่ขาดจากผู้ที่ยังมีชีวิตอยู่หรือผู้ที่สิ้นชีวิตไปแล้ว”</span><span class="en">“who has not withdrawn His kindness from the living or the dead”</span> <span class="vref">— <span class="th">2:20</span><span class="en">Ruth 2:20</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">เฮเสด — ความรักมั่นคง</span><span class="en">Hesed — steadfast love</span></span> <span class="theme"><span class="th">ญาติสนิทผู้ไถ่ (โกเอล)</span><span class="en">The kinsman-redeemer (goel)</span></span> <span class="theme"><span class="th">ความว่างเปล่าเริ่มกลับเป็นความอิ่มบริบูรณ์</span><span class="en">Emptiness beginning to turn to fullness</span></span> <span class="theme"><span class="th">ความขมขื่นของนาโอมีเริ่มละลาย</span><span class="en">Naomi's bitterness starting to thaw</span></span></div>
+  </div>
+</details>
+  <details class="hook">
+    <summary><span class="th">หัวใจหลัก</span><span class="en">Big Idea</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+    <div class="hook-body"><span class="th">คำว่า "เผอิญ" ใน 2:3 คือมือที่มองไม่เห็นของพระเจ้า — พระองค์ไม่ทรงทำการอัศจรรย์ในเรื่องนี้เลย แต่ทรงเทความรักมั่นคงลงมาผ่านความเมตตาเกินหน้าที่ของคนธรรมดาคนหนึ่งในทุ่งนา</span><span class="en">The word "happened" in 2:3 is the invisible hand of God — there is not one miracle in this chapter, yet God pours out His steadfast love through the beyond-the-rules kindness of one ordinary man in a barley field.</span></div>
+  </details>
+</div>
+<div class="branch" style="--a:#b48be3">
+  <div class="ch-head">
+    <div class="ch-num"><span class="th">บทที่ 3</span><span class="en">Chapter 3</span></div>
+    <div class="ch-title"><span class="th">คำขอที่ลานนวดข้าว — รูธขอโบอาสเป็นญาติสนิทผู้ไถ่</span><span class="en">The Request at the Threshing Floor — Ruth Asks Boaz to Be Her Redeemer</span></div>
+    <div class="ch-kw"><span class="th">คำหลัก: รู้/ทราบ (3:3, 11, 14, 18) และ ญาติสนิท (โกเอล — ผู้มีสิทธิ์ไถ่ในวงศ์ญาติ; 3:9, 12, 13)</span><span class="en">Key word: know (Hb. yada — 3:3, 11, 14, 18) and kinsman-redeemer (goel — the relative with the right to redeem; 3:9, 12, 13)</span></div>
+  </div>
+  <div class="ch-arc"><span class="th">จากแผนของนาโอมีที่จะหา "ที่พักพิง" ให้รูธ สู่คำขอแต่งงานอย่างกล้าหาญของรูธตอนเที่ยงคืนที่ลานนวดข้าว โบอาสตอบตกลงด้วยคำสาบานแต่ทำตามลำดับที่ถูกต้อง และบทจบลงด้วยการรอคอยอย่างมีความหวังว่า "เรื่องจะลงเอยอย่างไร"</span><span class="en">From Naomi's plan to find Ruth a "resting place," to Ruth's brave midnight request at the threshing floor. Boaz says yes and seals it with an oath, yet insists on doing it in the right order — and the chapter ends in hopeful waiting to see "how the matter turns out."</span></div>
+  <details class="scene">
+  <summary><span class="ref" style="color:#b48be3">3:1-5</span> <span class="th">แผนของนาโอมี — หาที่พักพิงให้ลูก</span><span class="en">Naomi's Plan — A Resting Place for Her Daughter</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">นาโอมีลงมือหา "ที่พักพิง" (ครอบครัวและอนาคตที่มั่นคง) ให้รูธ ตามที่เคยอธิษฐานไว้ใน 1:9 นางสั่งให้รูธอาบน้ำ ทาน้ำมันหอม และแต่งกายใหม่ ซึ่งเป็นสัญญาณว่าพ้นช่วงไว้ทุกข์และพร้อมจะแต่งงานแล้ว จากนั้นให้ลงไปหาโบอาสที่ลานนวดข้าวในคืนที่เขาฝัดข้าวบาร์เลย์ รูธตอบรับอย่างเชื่อฟังว่าจะทำตามทุกอย่าง</span><span class="en">Naomi sets out to find Ruth a "resting place" (a home and a secure future), the very thing she had prayed for back in 1:9. She tells Ruth to wash, put on perfume and fresh clothes — signs that mourning is over and she is ready to marry — and to go down to Boaz at the threshing floor on the night he winnows barley; Ruth answers with willing obedience.</span></p>
+    <div class="verse"><span class="th">“ลูกเอ๋ย แม่ควรจะหาที่พักพิงให้เจ้า เพื่อเจ้าจะได้มีความสุขไม่ใช่หรือ?”</span><span class="en">“My daughter, should I not seek a resting place for you, that it may be well with you?”</span> <span class="vref">— <span class="th">3:1</span><span class="en">Ruth 3:1</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ที่พักพิง</span><span class="en">a resting place</span></span> <span class="theme"><span class="th">แผนการของคน ภายใต้การทรงนำของพระเจ้า</span><span class="en">human planning under God's guidance</span></span> <span class="theme"><span class="th">การเชื่อฟัง</span><span class="en">obedience</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#b48be3">3:6-9</span> <span class="th">คำขอกลางดึก — กางชายเสื้อคลุมห่มข้า</span><span class="en">The Midnight Request — Spread Your Garment Over Me</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">กลางดึกรูธย่องเข้าไปเปิดผ้าคลุมเท้าของโบอาสแล้วนอนลง ท่าทีนี้ไม่ใช่การล่อลวง แต่เป็นการแสดงการพึ่งพาก่อนคำขอที่สุจริต เมื่อโบอาสตกใจตื่นตอนเที่ยงคืน รูธเปิดเผยตัวและขอให้ท่าน "กางชายเสื้อคลุม" ห่มนาง ซึ่งหมายถึงการขอแต่งงาน โดยอ้างเหตุว่าท่านเป็นญาติสนิท (ผู้มีสิทธิ์ไถ่และกู้วงศ์ตระกูล)</span><span class="en">In the middle of the night Ruth quietly uncovers Boaz's feet and lies down — not a seduction, but a posture of dependence before an honourable request. When Boaz wakes with a start at midnight, Ruth names herself and asks him to "spread the corner of his garment" over her, a proposal of marriage, on the grounds that he is a kinsman-redeemer with the right to restore the family line.</span></p>
+    <div class="verse"><span class="th">“ขอให้ท่านกางชายเสื้อคลุมของท่านห่มสาวใช้ของท่านด้วย เพราะท่านเป็นญาติสนิท”</span><span class="en">“Spread the corner of your garment over me, for you are a kinsman-redeemer.”</span> <span class="vref">— <span class="th">3:9</span><span class="en">Ruth 3:9</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">ความกล้าหาญด้วยความบริสุทธิ์</span><span class="en">courage with purity</span></span> <span class="theme"><span class="th">ญาติสนิทผู้ไถ่</span><span class="en">the kinsman-redeemer</span></span> <span class="theme"><span class="th">การลี้ภัยใต้ปีกพระเจ้า</span><span class="en">refuge under God's wings</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#b48be3">3:10-13</span> <span class="th">คำตอบของโบอาส — ตกลงทันที แต่ตามลำดับที่ถูกต้อง</span><span class="en">Boaz Answers — Yes at Once, but in the Right Order</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสไม่ถือว่าถูกลบหลู่ กลับอวยพรและชมว่าความภักดี (เฮเสด — ความรักมั่นคง) ครั้งนี้ยิ่งใหญ่กว่าครั้งก่อน เพราะรูธไม่เลือกหนุ่มเพื่อตัวเอง แต่เลือกทางที่กู้วงศ์ตระกูลของนาโอมี ทั้งเมืองรู้ว่านางเป็นผู้หญิงที่ดี โบอาสรับปากทันทีแต่ซื่อตรงต่อลำดับสิทธิ์ เพราะยังมีญาติสนิทอีกคนที่อยู่ลำดับก่อน และท่านสาบานในพระนามพระยาห์เวห์ว่าจะจัดการเรื่องนี้แน่นอน</span><span class="en">Boaz takes no offence; he blesses Ruth and says this loyal love (hesed — steadfast covenant kindness) outdoes even her first, because she did not chase younger men for herself but chose the path that restores Naomi's family. The whole town knows she is a woman of noble character, so Boaz promises immediately — yet honestly, since a nearer redeemer has the first right — and swears in the name of Yahweh that the matter will be settled.</span></p>
+    <div class="verse"><span class="th">“ลูกเอ๋ย อย่ากลัวเลย ฉันจะทำตามทุกสิ่งที่เจ้าบอก”</span><span class="en">“And now do not be afraid, my daughter. I will do for you whatever you request.”</span> <span class="vref">— <span class="th">3:11</span><span class="en">Ruth 3:11</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">เฮเสด — ความภักดีที่ยิ่งกว่าเดิม</span><span class="en">hesed — kindness beyond the first</span></span> <span class="theme"><span class="th">ความซื่อตรงต่อระเบียบของพระเจ้า</span><span class="en">integrity toward God's order</span></span> <span class="theme"><span class="th">คำสาบานในพระนามพระยาห์เวห์</span><span class="en">an oath in Yahweh's name</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#b48be3">3:14-18</span> <span class="th">ไม่กลับมือเปล่า — รอจนกว่าเรื่องจะลงเอย</span><span class="en">Not Empty-Handed — Waiting Until It Is Settled</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสปกป้องชื่อเสียงของรูธโดยให้ลุกกลับก่อนฟ้าสาง และตวงข้าวบาร์เลย์ประมาณ 20 กิโลกรัมให้แบกกลับไป พร้อมข้อความถึงนาโอมีว่าอย่ากลับไปมือเปล่า เป็นสัญญาณว่าท่านตั้งใจจะจัดการเรื่องนี้จริง นาโอมีจึงบอกรูธให้คอยอยู่ เพราะโบอาสจะไม่นิ่งเฉยจนกว่าจะเสร็จในวันนี้ บทจบลงด้วยการรอคอยอย่างสงบและมีความหวัง</span><span class="en">Boaz guards Ruth's reputation by sending her home before daybreak, and measures out six measures of barley (about 20 kg) for her to carry back, with a message for Naomi that she must not return empty-handed — a sign that he truly means to act. Naomi tells Ruth to sit still, because Boaz will not rest until the matter is finished today, and the chapter closes in calm, hopeful waiting.</span></p>
+    <div class="verse"><span class="th">“เจ้าอย่ากลับไปหาแม่สามีมือเปล่าเลย”</span><span class="en">“Do not go back to your mother-in-law empty-handed.”</span> <span class="vref">— <span class="th">3:17</span><span class="en">Ruth 3:17</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">การปกป้องเกียรติของกันและกัน</span><span class="en">guarding one another's honour</span></span> <span class="theme"><span class="th">จากว่างเปล่าสู่ความอิ่มเต็ม</span><span class="en">from emptiness to fullness</span></span> <span class="theme"><span class="th">การรอคอยด้วยความไว้วางใจ</span><span class="en">waiting in trust</span></span></div>
+  </div>
+</details>
+  <details class="hook">
+    <summary><span class="th">หัวใจหลัก</span><span class="en">Big Idea</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+    <div class="hook-body"><span class="th">เมื่อรูธขอให้โบอาสกางชายเสื้อคลุมห่มนาง โบอาสก็กลายเป็นคำตอบของคำอธิษฐานของตัวเอง — พระเจ้าทรงตอบคำอธิษฐานเรื่อง "ปีกของพระองค์" ผ่านคนที่ยอมกางปีกให้ผู้อื่นด้วยความรักมั่นคง</span><span class="en">When Ruth asks Boaz to spread his garment over her, Boaz becomes the answer to his own prayer — God answers the prayer for "his wings" through people who are willing to spread their wings over others in steadfast love.</span></div>
+  </details>
+</div>
+<div class="branch" style="--a:#36c08b">
+  <div class="ch-head">
+    <div class="ch-num"><span class="th">บทที่ 4</span><span class="en">Chapter 4</span></div>
+    <div class="ch-title"><span class="th">การไถ่ที่ประตูเมือง — จากว่างเปล่ากลับเต็มบริบูรณ์</span><span class="en">Redemption at the City Gate — From Empty Back to Full</span></div>
+    <div class="ch-kw"><span class="th">คำหลัก: ไถ่ (คำซ้ำตลอดบท เช่น 4:4, 4:6-7 — ภาษาฮีบรู "กาอัล" คือหน้าที่ของญาติสนิทที่ซื้อที่ดินคืนและรับดูแลครอบครัวของผู้ตาย)</span><span class="en">Key word: redeem (Hb. ga'al — repeated throughout the chapter, e.g. 4:4, 4:6-7; the goel, the kinsman-redeemer, buys back the family land and takes responsibility for the dead man's household)</span></div>
+  </div>
+  <div class="ch-arc"><span class="th">จากการเจรจาต่อหน้าพยานที่ประตูเมือง (ศาลของเมืองสมัยนั้น) ญาติที่ใกล้กว่าถอนตัวเพราะกลัวเสียมรดก โบอาสจึงไถ่ทั้งที่นาและรับรูธเป็นภรรยา พระเจ้าประทานบุตรชายคือโอเบด ชีวิตนาโอมีที่ว่างเปล่ากลับเต็มบริบูรณ์ และลำดับวงศ์ตระกูลปิดท้ายด้วยชื่อดาวิด — เรื่องเล็กในครอบครัวหนึ่งกลายเป็นแผนการใหญ่ของพระเจ้า</span><span class="en">It begins with a negotiation before witnesses at the city gate — the town's courtroom. The nearer relative backs out for fear of damaging his own inheritance, so Boaz redeems both the field and Ruth as his wife. God gives them a son, Obed; Naomi's empty life is filled again; and the closing family tree ends with the name David — one small family's story turns out to be God's much larger plan.</span></div>
+  <details class="scene">
+  <summary><span class="ref" style="color:#36c08b">4:1-8</span> <span class="th">การเจรจาที่ประตูเมือง — ญาติที่ใกล้กว่าถอนตัว</span><span class="en">Negotiation at the Gate — the Nearer Relative Backs Out</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสไปนั่งที่ประตูเมือง (ที่ว่าความและทำสัญญาต่อหน้าพยานในสมัยนั้น) เชิญญาติสนิทที่ใกล้กว่าและผู้ใหญ่สิบคนมานั่งด้วย ญาติคนนั้นยินดีซื้อที่นาของนาโอมี แต่พอรู้ว่าต้องรับรูธชาวโมอับมาด้วยเพื่อให้ผู้ตายมีทายาทสืบนาม เขาก็ถอนตัวทันทีเพราะกลัวมรดกของตนเสียไป แล้วถอดรองเท้ามอบให้ตามธรรมเนียมโบราณ เป็นการยกสิทธิ์การไถ่ให้โบอาสต่อหน้าพยาน</span><span class="en">Boaz goes and sits at the city gate — where cases were settled and contracts sealed before witnesses — and calls over the nearer kinsman-redeemer along with ten elders of the town. The man is glad to buy Naomi's field, but the moment he learns he must also take Ruth the Moabitess so the dead man will have an heir, he pulls out for fear of ruining his own inheritance, and removes his sandal in the old custom, handing the right of redemption to Boaz in front of everyone.</span></p>
+    <div class="verse"><span class="th">“ข้าพเจ้าจะไถ่เพื่อตนเองอย่างนั้นไม่ได้ จะทำให้มรดกข้าพเจ้าเสียไป”</span><span class="en">“I cannot redeem it myself, or I would jeopardize my own inheritance.”</span> <span class="vref">— <span class="th">4:6</span><span class="en">Ruth 4:6</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">ญาติสนิทที่ใกล้กว่า (ไม่ระบุชื่อ)</span><span class="en">the nearer kinsman-redeemer (unnamed)</span></span> <span class="chip"><span class="th">ผู้ใหญ่สิบคน</span><span class="en">the ten elders</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">การไถ่มีราคาที่ต้องจ่าย</span><span class="en">Redemption always has a price</span></span> <span class="theme"><span class="th">ความสัตย์ซื่อของโบอาส ทำตามขั้นตอนอย่างถูกต้อง</span><span class="en">Boaz's integrity — doing it the right way</span></span> <span class="theme"><span class="th">ความรอบคอบที่เห็นแก่ตัว เทียบกับใจกว้างที่ยอมเสีย</span><span class="en">Self-protecting caution vs. costly generosity</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#36c08b">4:9-12</span> <span class="th">คำประกาศและคำอวยพรต่อหน้าพยาน</span><span class="en">The Public Declaration and Blessing</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสประกาศต่อหน้าผู้ใหญ่และประชาชนว่าได้ซื้อทรัพย์สินทั้งหมดของเอลีเมเลค และจะรับรูธชาวโมอับเป็นภรรยา เพื่อนามของผู้ตายจะไม่ถูกตัดออก ทุกคนตอบว่า "เราเป็นพยานแล้ว" และอวยพรให้รูธเป็นเหมือนราเชลกับเลอาห์ผู้สร้างวงศ์ตระกูลอิสราเอล และให้ครอบครัวนี้เหมือนพงศ์พันธุ์เปเรศ — หญิงต่างชาติถูกรับเข้าและถูกจารึกชื่อไว้ในเรื่องราวรากฐานของอิสราเอล</span><span class="en">Before the elders and all the people, Boaz announces that he has bought everything that belonged to Elimelech and will take Ruth the Moabitess as his wife, so the dead man's name will not be cut off. The crowd answers, "We are witnesses," and blesses Ruth to be like Rachel and Leah who built the house of Israel, and this family to be like the house of Perez — a foreign woman welcomed in and written into Israel's founding story.</span></p>
+    <div class="verse"><span class="th">“ขอพระยาห์เวห์ทรงทำให้หญิงนั้นที่กำลังจะเข้ามาในบ้านของท่าน เหมือนนางราเชลและนางเลอาห์”</span><span class="en">“May the Lord make the woman entering your home like Rachel and Leah”</span> <span class="vref">— <span class="th">4:11</span><span class="en">Ruth 4:11</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">ผู้ใหญ่ของเมือง</span><span class="en">the elders of the town</span></span> <span class="chip"><span class="th">ประชาชนที่ประตูเมือง</span><span class="en">the people at the gate</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">คนนอกถูกรับเข้าในครอบครัวของพระเจ้า</span><span class="en">An outsider welcomed into God's family</span></span> <span class="theme"><span class="th">ชุมชนร่วมเป็นพยานและอวยพร</span><span class="en">The community witnesses and blesses</span></span> <span class="theme"><span class="th">การสืบนามของผู้ตาย — ความรักมั่นคงต่อคนที่จากไปแล้ว</span><span class="en">Raising up the dead man's name — hesed (covenant kindness) that outlasts death</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#36c08b">4:13-17</span> <span class="th">โอเบดเกิดมา — นาโอมีได้ชีวิตคืน</span><span class="en">Obed Is Born — Naomi's Life Given Back</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">โบอาสรับรูธเป็นภรรยา และพระยาห์เวห์ทรงให้นางตั้งครรภ์ (การกระทำโดยตรงของพระเจ้าที่เล่าไว้ชัดๆ เพียงไม่กี่ครั้งในเรื่องนี้) คลอดบุตรชายคือโอเบด พวกผู้หญิงสรรเสริญพระเจ้าที่ไม่ทรงทิ้งนาโอมีไว้โดยไม่มีญาติสนิท และชมรูธว่าประเสริฐกว่าบุตรชายเจ็ดคน นาโอมีผู้เคยกลับมามือเปล่าได้อุ้มหลานไว้แนบอก — คำตอบต่อคำขมขื่นของนางทีละข้อ</span><span class="en">Boaz takes Ruth as his wife, and the Lord enables her to conceive — one of the few moments the story names God acting directly — and she gives birth to Obed. The women praise the Lord for not leaving Naomi without a kinsman-redeemer and say Ruth is better to her than seven sons; the woman who came home empty now holds a grandson against her chest, her bitter words answered one by one.</span></p>
+    <div class="verse"><span class="th">“สาธุการแด่พระยาห์เวห์ ผู้ไม่ได้ทรงทิ้งเจ้าไว้ให้ปราศจากญาติสนิทในเวลานี้”</span><span class="en">“Blessed be the Lord, who has not left you this day without a kinsman-redeemer.”</span> <span class="vref">— <span class="th">4:14</span><span class="en">Ruth 4:14</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">รูธ</span><span class="en">Ruth</span></span> <span class="chip"><span class="th">นาโอมี</span><span class="en">Naomi</span></span> <span class="chip"><span class="th">โอเบด</span><span class="en">Obed</span></span> <span class="chip"><span class="th">พวกผู้หญิงเพื่อนบ้าน</span><span class="en">the neighbor women</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">จากว่างเปล่ากลับเต็มบริบูรณ์</span><span class="en">From empty back to full</span></span> <span class="theme"><span class="th">พระเจ้าประทานชีวิตหลังสิบปีที่ไร้บุตร</span><span class="en">God gives life after ten barren years</span></span> <span class="theme"><span class="th">ความรักของบุตรสะใภ้มีค่ากว่าบุตรชายเจ็ดคน</span><span class="en">A daughter-in-law's love worth more than seven sons</span></span></div>
+  </div>
+</details>
+<details class="scene">
+  <summary><span class="ref" style="color:#36c08b">4:18-22</span> <span class="th">ลำดับวงศ์ตระกูล — เส้นทางสู่ดาวิด</span><span class="en">The Genealogy — the Road to David</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+  <div class="body">
+    <p><span class="th">เรื่องปิดท้ายด้วยรายชื่อสิบชั่วคน (สิบชื่อ เท่ากับสิบปีที่ไร้บุตร) จากเปเรศถึงดาวิด — โอเบดเป็นบิดาของเจสซี เจสซีเป็นบิดาของดาวิด ความรักมั่นคงในครอบครัวเล็กๆ ที่เบธเลเฮมกลายเป็นเส้นทางที่พระเจ้าเตรียมกษัตริย์ให้อิสราเอล และมัทธิวบทที่ 1 ก็นับรูธหญิงโมอับไว้ในลำดับวงศ์ของพระเยซูคริสต์</span><span class="en">The book closes with ten generations (ten names, matching the ten childless years) from Perez to David — Obed the father of Jesse, Jesse the father of David. Steadfast love in one small Bethlehem household turns out to be the road by which God prepared a king for Israel, and Matthew 1 counts Ruth the Moabite woman in the family line of Jesus Christ.</span></p>
+    <div class="verse"><span class="th">“โอเบดเป็นบิดาของเจสซี และเจสซีเป็นบิดาของดาวิด”</span><span class="en">“Obed was the father of Jesse, and Jesse was the father of David.”</span> <span class="vref">— <span class="th">4:22</span><span class="en">Ruth 4:22</span></span></div>
+    <div class="chips"><span class="chip"><span class="th">เปเรศ</span><span class="en">Perez</span></span> <span class="chip"><span class="th">โบอาส</span><span class="en">Boaz</span></span> <span class="chip"><span class="th">โอเบด</span><span class="en">Obed</span></span> <span class="chip"><span class="th">เจสซี</span><span class="en">Jesse</span></span> <span class="chip"><span class="th">ดาวิด</span><span class="en">David</span></span></div>
+    <div class="themes"><span class="theme"><span class="th">แผนการของพระเจ้าข้ามหลายชั่วคน</span><span class="en">God's plan across many generations</span></span> <span class="theme"><span class="th">จากยุควุ่นวายของผู้วินิจฉัยสู่กษัตริย์ดาวิด</span><span class="en">From the chaos of the judges to King David</span></span> <span class="theme"><span class="th">ชี้ไปถึงพระเมสสิยาห์</span><span class="en">Pointing forward to the Messiah</span></span></div>
+  </div>
+</details>
+  <details class="hook">
+    <summary><span class="th">หัวใจหลัก</span><span class="en">Big Idea</span><button class="mag" type="button" title="แสดงเต็มจอ" aria-label="แสดงเต็มจอ" onclick="openPresent(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></summary>
+    <div class="hook-body"><span class="th">ญาติที่ใกล้กว่าไม่ยอมไถ่เพราะกลัวเสียมรดกของตน แต่โบอาสยอมจ่ายราคาเต็มเพื่อไถ่ทั้งที่ดินและคนที่โลกมองข้าม — ภาพเงาของพระคริสต์พระผู้ไถ่ ผู้ไม่ทรงคิดคำนวณราคา เพื่อรับเราเข้าเป็นครอบครัวของพระเจ้าและเปลี่ยนความว่างเปล่าให้เต็มบริบูรณ์</span><span class="en">The nearer relative refused to redeem because he was afraid of losing his own inheritance. Boaz paid the full price to redeem both the land and the woman everyone else overlooked — a picture of Christ our Redeemer (goel), who never stopped to count the cost, so that we could be brought into God's family and our emptiness made full.</span></div>
+  </details>
+</div>
+  </div>
+
+  <h2><span class="th">เส้นเชื่อมโยงข้ามบท — เสียงสะท้อนที่ผู้เขียนวางไว้</span><span class="en">Cross-chapter echoes the author planted</span></h2>
+  <ul class="conns">
+<li><span class="dotc" style="background:#e5707e"></span><span class="th">1:8 "ความรักมั่นคง" (เฮเสด) ที่นาโอมีอธิษฐานขอให้ลูกสะใภ้ กลับมาเป็นรูปธรรมผ่านโบอาสใน 2:20 และผ่านตัวรูธเองใน 3:10 — คำอวยพรของนางกลายเป็นโครงเรื่องทั้งเล่ม</span><span class="en">1:8 — the "loving devotion" (hesed) Naomi prays over her daughters-in-law becomes flesh and blood through Boaz in 2:20 and through Ruth herself in 3:10; her blessing turns out to be the plot of the whole book.</span></li>
+<li><span class="dotc" style="background:#e5707e"></span><span class="th">1:21 "กลับมาตัวเปล่า" ถูกพลิกกลับทีละขั้น: ข้าวเต็มตักใน 2:17-18 → โบอาสไม่ยอมให้รูธกลับไป "มือเปล่า" ใน 3:17 → พวกผู้หญิงประกาศว่าพระเจ้าประทาน "ผู้ชุบชีวิต" ใน 4:15</span><span class="en">1:21 — "brought me back empty" is reversed step by step: a lap full of grain in 2:17-18 → Boaz refuses to send Ruth back "empty-handed" in 3:17 → the women declare that God has given a "renewer of life" in 4:15.</span></li>
+<li><span class="dotc" style="background:#e5707e"></span><span class="th">1:9 คำอธิษฐานขอให้ลูกสะใภ้พบ "ที่พักพิง" ในบ้านของสามี ถูกหยิบขึ้นมาเป็นแผนของนาโอมีใน 3:1 และสำเร็จจริงเมื่อรูธแต่งงานกับโบอาสใน 4:13</span><span class="en">1:9 — Naomi's prayer that her daughters-in-law would find "rest" in a husband's home becomes her own plan in 3:1 and comes true when Ruth marries Boaz in 4:13.</span></li>
+<li><span class="dotc" style="background:#e5707e"></span><span class="th">1:16 รูธเข้ามาลี้ภัยใต้พระเจ้าของอิสราเอล → 2:12 โบอาสอวยพรว่านางมาพึ่งใต้ "ปีก" ของพระยาห์เวห์ → 3:9 รูธขอโบอาสกางชายเสื้อ (คำเดียวกับ "ปีก") คลุมนาง — โบอาสกลายเป็นคำตอบของคำอวยพรตัวเอง</span><span class="en">1:16 — Ruth takes refuge under Israel's God → 2:12 Boaz blesses her for coming under the Lord's "wings" → 3:9 Ruth asks Boaz to spread the corner of his garment (the same Hebrew word, "wing") over her; Boaz becomes the answer to his own blessing.</span></li>
+<li><span class="dotc" style="background:#e3b341"></span><span class="th">2:12 รูธเข้ามา "พึ่งพระบารมี" ของพระเจ้า (ภาษาฮีบรูเป็นภาพ "ปีก") -&gt; 3:9 รูธขอโบอาส "กางชายเสื้อคลุมของท่านห่มสาวใช้" (คำฮีบรูเดียวกัน) — โบอาสกลายเป็นคำตอบของคำอวยพรที่เขาอธิษฐานเอง</span><span class="en">2:12 Ruth comes to "take refuge" under God's wings (the Hebrew pictures a bird's wing) -&gt; 3:9 Ruth asks Boaz to "spread the corner of your garment over your maidservant" (the same Hebrew word) — Boaz becomes the answer to the very blessing he prayed</span></li>
+<li><span class="dotc" style="background:#e3b341"></span><span class="th">1:21 "พระยาห์เวห์ทรงพาฉันกลับมาตัวเปล่า" -&gt; 2:17-18 ข้าวบาร์เลย์ราว 10 กิโลกรัมในวันเดียว -&gt; 3:17 "เจ้าอย่ากลับไปหาแม่สามีมือเปล่าเลย" — ความว่างเปล่าของนาโอมีค่อยๆ ถูกพลิกกลับ</span><span class="en">1:21 "the Lord has brought me back empty" -&gt; 2:17-18 about 10 kilos of barley in a single day -&gt; 3:17 "Do not go back to your mother-in-law empty-handed" — Naomi's emptiness is being reversed step by step</span></li>
+<li><span class="dotc" style="background:#e3b341"></span><span class="th">2:20 "เขาเป็นญาติสนิทคนหนึ่งของเรา" -&gt; 3:9 "เพราะท่านเป็นญาติสนิท" -&gt; 4:9-10 โบอาสไถ่จริงที่ประตูเมือง — คำว่า "ญาติสนิท" (โกเอล ผู้มีสิทธิ์ไถ่) ที่นาโอมีเอ่ยครั้งแรกในบทนี้กลายเป็นแกนของเรื่องทั้งหมด</span><span class="en">2:20 "The man is a close relative" -&gt; 3:9 "since you are a kinsman-redeemer" -&gt; 4:9-10 Boaz actually redeems at the town gate — the word Naomi first speaks in this chapter (goel — kinsman-redeemer) becomes the backbone of the whole story</span></li>
+<li><span class="dotc" style="background:#e3b341"></span><span class="th">2:1 โบอาส "คนมีชื่อเสียงและมั่งมี" &lt;-&gt; 3:11 รูธ "ผู้หญิงที่ดี" — ฮีบรูใช้คำเดียวกัน (ฮายิล = เก่งกล้า/มีคุณค่า อย่างหญิงแกร่งในสุภาษิต 31) คู่นี้ถูกวางให้สมกันตั้งแต่บทนี้</span><span class="en">2:1 Boaz, "a prominent man of noble character" &lt;-&gt; 3:11 Ruth, "a woman of noble character" — the Hebrew uses the same word (hayil = strong, worthy, like the capable woman of Proverbs 31); this couple is matched from the moment they meet</span></li>
+<li><span class="dotc" style="background:#b48be3"></span><span class="th">2:12 โบอาสอธิษฐานให้รูธได้รับบำเหน็จเพราะเข้ามาลี้ภัยใต้ "ปีก" ของพระยาห์เวห์ -&gt; 3:9 รูธขอให้โบอาสกาง "ชายเสื้อคลุม" (ภาษาฮีบรูคำเดียวกับ "ปีก") ห่มนาง — โบอาสกลายเป็นคำตอบของคำอธิษฐานของตัวเอง</span><span class="en">2:12 Boaz prays that Ruth be rewarded for taking refuge under the "wings" of Yahweh -&gt; 3:9 Ruth asks Boaz to spread the "corner of his garment" (the same Hebrew word as "wing") over her — Boaz becomes the answer to his own prayer</span></li>
+<li><span class="dotc" style="background:#b48be3"></span><span class="th">1:9 นาโอมีอธิษฐานให้ลูกสะใภ้พบที่พักพิงในบ้านของสามี -&gt; 3:1 นาโอมีลงมือหา "ที่พักพิง" ให้รูธด้วยตัวเอง — คำอธิษฐานกลายเป็นแผนปฏิบัติ</span><span class="en">1:9 Naomi prays that her daughters-in-law would find rest in a husband's home -&gt; 3:1 Naomi herself sets out to find Ruth that very "resting place" — the prayer becomes a plan</span></li>
+<li><span class="dotc" style="background:#b48be3"></span><span class="th">1:21 นาโอมีบ่นว่าพระยาห์เวห์นำนางกลับมา "ตัวเปล่า" -&gt; 3:17 โบอาสส่งข้าวบาร์เลย์ประมาณ 20 กิโลกรัมพร้อมคำว่า "เจ้าอย่ากลับไปหาแม่สามีมือเปล่าเลย" — ความว่างเปล่าเริ่มถูกพลิกกลับ (สมบูรณ์ใน 4:15)</span><span class="en">1:21 Naomi complains that Yahweh brought her home "empty" -&gt; 3:17 Boaz sends about 20 kg of barley with the words, "Do not go back to your mother-in-law empty-handed" — the emptiness begins to be reversed (completed in 4:15)</span></li>
+<li><span class="dotc" style="background:#b48be3"></span><span class="th">2:20 นาโอมีเผยว่าโบอาสเป็นญาติสนิทผู้มีสิทธิ์ไถ่คนหนึ่งของครอบครัว -&gt; 3:12-13 โบอาสรับหน้าที่แต่ให้เกียรติญาติที่อยู่ลำดับก่อน ปูทางสู่การไถ่ที่ประตูเมืองใน 4:1-10</span><span class="en">2:20 Naomi reveals that Boaz is one of the family's kinsman-redeemers -&gt; 3:12-13 Boaz takes up the role but honours the nearer relative's prior right, setting up the redemption at the town gate in 4:1-10</span></li>
+<li><span class="dotc" style="background:#36c08b"></span><span class="th">1:21 นาโอมีบ่นว่าพระเจ้านำนาง "กลับมาว่างเปล่า" -&gt; 4:15 เด็กคนนี้จะ "ฟื้นฟูชีวิต" ของนาง (คำฮีบรูเดียวกันคือ ชูบ "กลับ") — ความว่างเปล่าถูกพลิกกลับเป็นความเต็มบริบูรณ์</span><span class="en">1:21 Naomi complains that the Lord brought her back "empty" -&gt; 4:15 this child will "renew" her life (the same Hebrew root, shuv, "return") — emptiness turned inside out into fullness</span></li>
+<li><span class="dotc" style="background:#36c08b"></span><span class="th">1:9 และ 3:1 คำอธิษฐานของนาโอมีให้รูธพบ "ที่พักพิง" ในบ้านของสามี -&gt; 4:13 โบอาสรับรูธเป็นภรรยา คำอธิษฐานได้รับคำตอบครบถ้วน</span><span class="en">1:9 and 3:1 Naomi's prayer that Ruth would find "rest" in a husband's home -&gt; 4:13 Boaz takes Ruth as his wife — the prayer answered in full</span></li>
+<li><span class="dotc" style="background:#36c08b"></span><span class="th">2:20 นาโอมีบอกว่าโบอาสเป็น "ญาติสนิทคนหนึ่งของเรา" -&gt; 4:14 พวกผู้หญิงสรรเสริญพระเจ้าผู้ไม่ทรงทิ้งนาโอมีให้ปราศจากญาติสนิท — สิ่งที่เริ่มเป็นความหวังในทุ่งนาสำเร็จที่ประตูเมือง</span><span class="en">2:20 Naomi says Boaz is "one of our kinsman-redeemers" -&gt; 4:14 the women bless the Lord for not leaving Naomi without a kinsman-redeemer — what began as a flicker of hope in a barley field is completed at the city gate</span></li>
+<li><span class="dotc" style="background:#36c08b"></span><span class="th">3:12-13 โบอาสสาบานว่าจะจัดการเรื่องญาติที่ใกล้กว่าให้เรียบร้อย "พรุ่งนี้เช้า" -&gt; 4:1-8 ท่านทำตามคำสาบานทันทีที่ประตูเมือง — คนที่พูดแล้วทำ</span><span class="en">3:12-13 Boaz swears he will settle the matter of the nearer relative "in the morning" -&gt; 4:1-8 he does exactly that at the gate, first thing — a man whose word and deed match</span></li>
+  </ul>
+
+  <p class="footer"><span class="th">สร้างจากตัวบท THSV11 + บทสรุปการศึกษา · คู่กับหน้าศึกษาและงาน 3D นางรูธ</span><span class="en">Built from the THSV11 text and study notes · English verses from the Berean Standard Bible</span></p>
+</main>
+
+<dialog id="present" aria-label="โหมดนำเสนอ">
+  <button class="p-close" type="button" title="ปิด" aria-label="ปิด" onclick="document.getElementById('present').close()">×</button>
+  <button class="p-nav p-prev" type="button" title="ก่อนหน้า" aria-label="ก่อนหน้า" onclick="stepPresent(-1)">‹</button>
+  <button class="p-nav p-next" type="button" title="ถัดไป" aria-label="ถัดไป" onclick="stepPresent(1)">›</button>
+  <div class="p-inner">
+    <div class="p-ctx" id="p-ctx"></div>
+    <div class="p-title" id="p-title"></div>
+    <div class="present-scale" id="p-body"></div>
+  </div>
+</dialog>
+
+<script>
+const PRESENT = document.getElementById('present');
+const SECTIONS = Array.from(document.querySelectorAll('details.scene, details.hook'));
+let presentIndex = -1;
+
+function showSection(i){
+  const n = SECTIONS.length;
+  if(!n) return;
+  presentIndex = ((i % n) + n) % n;
+  const d = SECTIONS[presentIndex];
+  const branch = d.closest('.branch');
+  const accent = (branch ? getComputedStyle(branch).getPropertyValue('--a').trim() : '') || '#e8c46a';
+  const part = (sel, cls) => {
+    const el = branch ? branch.querySelector(sel) : null;
+    const n = el ? el.querySelector('.' + cls) : null;
+    return n ? n.textContent.trim() : (el ? el.textContent.trim() : '');
+  };
+  const ctxTh = (part('.ch-num', 'th') + ' · ' + part('.ch-title', 'th')).trim();
+  const ctxEn = (part('.ch-num', 'en') + ' · ' + part('.ch-title', 'en')).trim();
+  const sum = d.querySelector('summary').cloneNode(true);
+  sum.querySelectorAll('.mag').forEach(b => b.remove());
+  const body = d.querySelector('.body, .hook-body');
+  PRESENT.style.setProperty('--a', accent);
+  document.getElementById('p-ctx').innerHTML =
+    '<span class="th"></span><span class="en"></span>';
+  const ctxEl = document.getElementById('p-ctx');
+  ctxEl.querySelector('.th').textContent = ctxTh;
+  ctxEl.querySelector('.en').textContent = ctxEn;
+  document.getElementById('p-title').innerHTML = sum.innerHTML;
+  document.getElementById('p-body').innerHTML = body ? body.innerHTML : '';
+  PRESENT.querySelector('.p-inner').scrollTop = 0;
+}
+
+function openPresent(ev, btn){
+  ev.preventDefault();
+  ev.stopPropagation();
+  showSection(SECTIONS.indexOf(btn.closest('details')));
+  if(!PRESENT.open) PRESENT.showModal();
+}
+
+function stepPresent(dir){ showSection(presentIndex + dir); }
+
+PRESENT.addEventListener('click', e => { if(e.target === PRESENT) PRESENT.close(); });
+PRESENT.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight'){ e.preventDefault(); stepPresent(1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); stepPresent(-1); }
+});
+
+/* single toggle-all button: icon + action follow current state */
+const TOGGLE = document.getElementById('toggle-all');
+function syncToggle(){
+  const anyClosed = SECTIONS.some(d => !d.open);
+  TOGGLE.classList.toggle('all-open', !anyClosed);
+  const label = anyClosed ? 'เปิดทุกฉาก' : 'ปิดทุกฉาก';
+  TOGGLE.title = label; TOGGLE.setAttribute('aria-label', label);
+}
+function toggleAll(){
+  const anyClosed = SECTIONS.some(d => !d.open);
+  SECTIONS.forEach(d => d.open = anyClosed);
+  syncToggle();
+}
+SECTIONS.forEach(d => d.addEventListener('toggle', syncToggle));
+syncToggle();
+
+/* language: th | en | both (interlinear) */
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l === 'en' ? 'en' : 'th');
+  try{ localStorage.setItem('ruthLang', l); }catch(e){}
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+}
+setLang(document.documentElement.getAttribute('data-lang') || 'th');
+</script>
+</body>
+</html>
