@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พระสัญญาหนุนใจ</title>
+<style>
+  :root{ --bg:#0f1115; --card:#181b22; --card2:#1f232c; --ink:#e9edf3; --muted:#9aa4b2; --line:#2a2f3a; --gold:#e8c46a; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Sukhumvit Set","Thonburi","Segoe UI",sans-serif;padding:40px 20px}
+  .wrap{max-width:900px;margin:0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{width:fit-content;max-width:100%;margin:0 auto;background:linear-gradient(135deg,#2a2412,#1f232c);
+    border:1px solid rgba(232,196,106,.5);border-radius:16px;padding:22px 34px;text-align:center}
+  .hero h1{font-size:clamp(26px,4.4vw,34px);font-weight:800;color:var(--gold);line-height:1.35}
+  .hero .sub{color:var(--muted);font-size:clamp(14px,2vw,16px);margin-top:6px}
+  .hero .count{display:inline-block;margin-top:12px;border:1px solid rgba(232,196,106,.38);color:var(--gold);
+    background:rgba(232,196,106,.1);border-radius:999px;padding:4px 16px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 4px}
+  .hint .k{border:1px solid var(--line);background:var(--card2);border-radius:6px;padding:1px 7px;margin:0 2px;font-size:12.5px}
+
+  /* ---------- group jump chips ---------- */
+  .jump{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 30px}
+  .jump a{text-decoration:none;border:1px solid color-mix(in srgb, var(--a) 45%, transparent);color:var(--a);
+    background:color-mix(in srgb, var(--a) 12%, transparent);border-radius:999px;padding:5px 14px;
+    font-size:12.5px;font-weight:700;transition:background .18s ease,transform .18s ease}
+  .jump a:hover{background:color-mix(in srgb, var(--a) 22%, transparent);transform:translateY(-1px)}
+  .jump a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+
+  /* ---------- groups ---------- */
+  .group{margin:0 0 30px;scroll-margin-top:20px}
+  .g-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px}
+  .g-dot{width:9px;height:9px;border-radius:50%;background:var(--a);flex:none;align-self:center;
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--a) 18%, transparent)}
+  .g-title{font-size:clamp(17px,2.4vw,20px);font-weight:700;color:var(--a);line-height:1.4}
+  .g-count{margin-left:auto;color:var(--muted);font-size:12px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
+
+  /* ---------- verse rows ---------- */
+  .v{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font:inherit;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--a);border-radius:12px;
+    padding:13px 15px;margin-bottom:9px;cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease}
+  .v:hover{background:var(--card2);border-color:color-mix(in srgb, var(--a) 45%, var(--line));
+    box-shadow:0 0 0 1px color-mix(in srgb, var(--a) 20%, transparent),
+               0 10px 28px -14px color-mix(in srgb, var(--a) 85%, transparent);
+    transform:translateX(3px)}
+  .v:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+  .v:active{transform:translateX(1px) scale(.996)}
+  .v .n{flex:none;width:26px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:12px;
+    text-align:right;padding-top:2px;align-self:flex-start;transition:color .18s ease}
+  .v:hover .n{color:var(--a)}
+  .v .body{flex:1;min-width:0;display:block}
+  .v .t{display:block;font-size:15.5px;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .v .r{display:block;color:var(--a);font-size:12.5px;margin-top:3px;opacity:.92}
+  .v .go{flex:none;color:var(--muted);font-size:22px;line-height:1;opacity:.55;
+    transition:color .18s ease,opacity .18s ease,transform .18s ease}
+  .v:hover .go{color:var(--a);opacity:1;transform:translateX(3px)}
+
+  .footer{color:var(--muted);font-size:13px;margin-top:34px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+
+  /* ---------- projector dialog ---------- */
+  #present{--a:var(--gold);position:fixed;inset:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;
+    border:0;padding:0;background:transparent;color:var(--ink);font:inherit;overflow:hidden}
+  #present[open]{display:flex;align-items:center;justify-content:center}
+  #present::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .p-inner{width:min(1000px,calc(100vw - 168px));max-height:82vh;overflow-y:auto;text-align:center;
+    background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:20px;
+    padding:clamp(24px,min(5vw,5vh),60px) clamp(24px,5vw,64px);transition:border-color .28s ease}
+  .p-ctx{color:var(--a);font-weight:700;font-size:clamp(13px,1.6vw,18px);letter-spacing:.05em;
+    margin-bottom:clamp(18px,2.6vw,32px);transition:color .28s ease}
+  .p-ctx::after{content:'';display:block;width:44px;height:2px;background:var(--a);border-radius:2px;
+    margin:10px auto 0;opacity:.55;transition:background .28s ease}
+  /* size to the smaller of width/height so the longest verse never needs scrolling
+     on common projector resolutions (1366x768, 1280x720); floor stays at 30px */
+  .p-verse{font-size:clamp(30px,min(4.6vw,6.2vh),58px);line-height:1.7;font-weight:600;max-width:1000px;margin:0 auto;
+    overflow-wrap:anywhere;word-break:break-word}
+  .p-ref{color:var(--a);font-size:clamp(18px,2vw,26px);margin-top:clamp(20px,2.8vw,36px);
+    font-weight:700;transition:color .28s ease}
+
+  .p-close{position:absolute;top:16px;right:20px;width:56px;height:56px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(24,27,34,.85);color:var(--ink);font-size:32px;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;
+    transition:color .18s ease,border-color .18s ease}
+  .p-close:hover{border-color:var(--gold);color:var(--gold)}
+  .p-nav{position:absolute;top:50%;transform:translateY(-50%);width:58px;height:76px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(24,27,34,.85);color:var(--ink);font-size:44px;line-height:1;
+    cursor:pointer;z-index:2;font-family:inherit;padding:0;
+    transition:color .18s ease,border-color .18s ease,background .18s ease}
+  .p-nav:hover{border-color:var(--a);color:var(--a);background:color-mix(in srgb, var(--a) 12%, rgba(24,27,34,.85))}
+  .p-close:focus-visible,.p-nav:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .p-prev{left:14px}
+  .p-next{right:14px}
+
+  /* pointer-events:none so a "click outside to close" near the bottom of the screen
+     is not swallowed by the position pill or the progress meter */
+  .p-pos{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;pointer-events:none;
+    color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.1em;
+    background:rgba(24,27,34,.85);border:1px solid var(--line);border-radius:999px;padding:5px 16px}
+  .p-pos b{color:var(--a);font-weight:700;transition:color .28s ease}
+  .p-meter{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07);z-index:2;pointer-events:none}
+  .p-meter span{display:block;height:100%;width:0;background:var(--a);border-radius:0 3px 3px 0;
+    transition:width .32s cubic-bezier(.4,0,.2,1),background .28s ease}
+
+  @keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .p-stage.swap{animation:swapIn .28s ease both}
+
+  @media (max-width:760px){
+    body{padding:26px 14px}
+    .p-nav{top:auto;bottom:16px;transform:none;width:56px;height:56px;font-size:30px;border-radius:50%}
+    .p-prev{left:16px} .p-next{right:16px}
+    .p-inner{width:calc(100vw - 24px);max-height:72vh}
+    .p-pos{bottom:30px;font-size:13px;padding:4px 12px}
+    .g-count{margin-left:0;width:100%}
+  }
+  @media (max-width:420px){
+    .v .n{display:none}
+    .v{gap:10px;padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+  .back-home{position:fixed;left:16px;top:14px;z-index:30;display:inline-flex;align-items:center;gap:7px;
+    padding:6px 15px;border-radius:999px;font-size:13px;text-decoration:none;color:var(--muted);
+    background:rgba(24,27,34,.85);border:1px solid var(--line);backdrop-filter:blur(8px);
+    transition:color .2s,border-color .2s,background .2s}
+  .back-home:hover{color:var(--gold);border-color:rgba(232,196,106,.5);background:var(--card2)}
+</style>
+</head>
+<body>
+<a class="back-home" href="../">← กลับหน้าหลัก</a>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>พระสัญญาหนุนใจ</h1>
+    <p class="sub">ถ้อยคำของพระเจ้าสำหรับวันที่ใจอ่อนแรง</p>
+    <div class="count">23 ข้อพระคัมภีร์ · 6 หมวด</div>
+  </header>
+  <p class="hint">แตะข้อพระคัมภีร์เพื่อแสดงเต็มจอ · เลื่อนด้วยปุ่ม <span class="k">‹</span> <span class="k">›</span> หรือปุ่มลูกศรซ้าย-ขวา · ปิดด้วย <span class="k">Esc</span></p>
+
+  <nav class="jump" id="jump" aria-label="หมวดพระสัญญา"></nav>
+
+  <div id="groups"></div>
+
+  <p class="footer">พระสัญญาหนุนใจ · สำหรับเทศนาและการหนุนใจส่วนตัว</p>
+</main>
+
+<dialog id="present" aria-label="แสดงข้อพระคัมภีร์เต็มจอ">
+  <button class="p-close" type="button" title="ปิด" aria-label="ปิด" onclick="closePresent()">×</button>
+  <button class="p-nav p-prev" type="button" title="ข้อก่อนหน้า" aria-label="ข้อก่อนหน้า" onclick="stepPresent(-1)">‹</button>
+  <button class="p-nav p-next" type="button" title="ข้อถัดไป" aria-label="ข้อถัดไป" onclick="stepPresent(1)">›</button>
+  <div class="p-inner">
+    <div class="p-stage" id="p-stage" aria-live="polite" aria-atomic="true">
+      <div class="p-ctx" id="p-ctx"></div>
+      <div class="p-verse" id="p-verse"></div>
+      <div class="p-ref" id="p-ref"></div>
+    </div>
+  </div>
+  <div class="p-pos" id="p-pos" aria-live="polite"></div>
+  <div class="p-meter"><span id="p-bar"></span></div>
+</dialog>
+
+<script>
+const GROUPS = [
+  { name: 'อย่ากลัว — พระองค์ทรงอยู่ด้วย', a: '#5aa7ff' },
+  { name: 'จงนิ่งสงบ — พระองค์จะทรงรบแทน', a: '#36c08b' },
+  { name: 'จงรอคอย — รับกำลังใหม่', a: '#e3b341' },
+  { name: 'เมื่อใจแตกสลายและแบกภาระหนัก', a: '#b48be3' },
+  { name: 'อย่ากระวนกระวาย — พระคุณเพียงพอ', a: '#e5707e' },
+  { name: 'พระเจ้าทรงอยู่ฝ่ายเรา', a: '#e8c46a' }
+];
+
+const VERSES = [
+  { g: 0, t: 'อย่ากลัวเลย เพราะเราอยู่กับเจ้า', r: 'อิสยาห์ 41:10' },
+  { g: 0, t: 'เมื่อเจ้าลุยข้ามน้ำ เราจะอยู่กับเจ้า', r: 'อิสยาห์ 43:2' },
+  { g: 0, t: 'เราจะไม่ละท่านหรือทอดทิ้งท่านเลย', r: 'ฮีบรู 13:5' },
+  { g: 0, t: 'นี่แน่ะ เราจะอยู่กับท่านทั้งหลายเสมอไป', r: 'มัทธิว 28:20' },
+  { g: 0, t: 'แม้ข้าพระองค์จะเดินไปตามหุบเขาเงามัจจุราช ข้าพระองค์ไม่กลัวอันตรายใดๆ เพราะพระองค์ทรงสถิตกับข้าพระองค์', r: 'สดุดี 23:4' },
+
+  { g: 1, t: 'อย่ากลัวเลย จงยืนนิ่งอยู่', r: 'อพยพ 14:13' },
+  { g: 1, t: 'พระยาห์เวห์จะทรงรบแทนท่านทั้งหลาย ท่านทั้งหลายจงสงบนิ่งอยู่เถิด', r: 'อพยพ 14:14' },
+  { g: 1, t: 'จงนิ่งเสีย และรู้เถิดว่า เราคือพระเจ้า', r: 'สดุดี 46:10' },
+
+  { g: 2, t: 'จงรอคอยพระยาห์เวห์ จงเข้มแข็ง และให้จิตใจของท่านกล้าหาญ', r: 'สดุดี 27:14' },
+  { g: 2, t: 'ผู้ที่รอคอยพระยาห์เวห์จะได้รับกำลังใหม่', r: 'อิสยาห์ 40:31' },
+  { g: 2, t: 'ข้าพเจ้าเผชิญได้ทุกอย่างโดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า', r: 'ฟีลิปปี 4:13' },
+
+  { g: 3, t: 'พระยาห์เวห์ทรงอยู่ใกล้ผู้ที่ใจแตกสลาย', r: 'สดุดี 34:18' },
+  { g: 3, t: 'จงมอบภาระของท่านไว้กับพระยาห์เวห์ และพระองค์จะทรงค้ำจุนท่าน', r: 'สดุดี 55:22' },
+  { g: 3, t: 'จงละความกังวลทุกอย่างของพวกท่านไว้กับพระองค์ เพราะว่าพระองค์ทรงห่วงใยท่านทั้งหลาย', r: '1 เปโตร 5:7' },
+  { g: 3, t: 'บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายได้หยุดพัก', r: 'มัทธิว 11:28' },
+  { g: 3, t: 'พระเมตตาของพระยาห์เวห์ไม่เคยหยุดยั้ง และพระกรุณาของพระองค์ไม่มีสิ้นสุด', r: 'เพลงคร่ำครวญ 3:22' },
+
+  { g: 4, t: 'จงชื่นชมยินดีในองค์พระผู้เป็นเจ้าทุกเวลา', r: 'ฟีลิปปี 4:4' },
+  { g: 4, t: 'อย่ากระวนกระวายในสิ่งใดๆ เลย', r: 'ฟีลิปปี 4:6' },
+  { g: 4, t: 'พระคุณของเรามีเพียงพอสำหรับเจ้า', r: '2 โครินธ์ 12:9' },
+
+  { g: 5, t: 'ถ้าพระเจ้าทรงอยู่ฝ่ายเรา ใครจะขัดขวางเรา?', r: 'โรม 8:31' },
+  { g: 5, t: 'ไม่มีสิ่งใดจะสามารถแยกเราออกจากความรักของพระเจ้า', r: 'โรม 8:39' },
+  { g: 5, t: 'จงมีใจกล้าเถิด เพราะว่าเราชนะโลกแล้ว', r: 'ยอห์น 16:33' },
+  { g: 5, t: 'พระยาห์เวห์ทรงเลี้ยงดูข้าพเจ้าดุจเลี้ยงแกะ ข้าพเจ้าจะไม่ขัดสน', r: 'สดุดี 23:1' }
+];
+
+/* ---------- build the browsing list ---------- */
+(function build(){
+  const host = document.getElementById('groups');
+  const jump = document.getElementById('jump');
+
+  GROUPS.forEach(function(grp, gi){
+    const items = VERSES.map(function(v, i){ return { v: v, i: i }; })
+                        .filter(function(o){ return o.v.g === gi; });
+
+    const link = document.createElement('a');
+    link.href = '#g' + gi;
+    link.style.setProperty('--a', grp.a);
+    link.textContent = grp.name;
+    jump.appendChild(link);
+
+    const sec = document.createElement('section');
+    sec.className = 'group';
+    sec.id = 'g' + gi;
+    sec.style.setProperty('--a', grp.a);
+
+    const head = document.createElement('div');
+    head.className = 'g-head';
+    const dot = document.createElement('span');
+    dot.className = 'g-dot';
+    const title = document.createElement('h2');
+    title.className = 'g-title';
+    title.textContent = grp.name;
+    const cnt = document.createElement('span');
+    cnt.className = 'g-count';
+    cnt.textContent = items.length + ' ข้อ';
+    head.appendChild(dot);
+    head.appendChild(title);
+    head.appendChild(cnt);
+    sec.appendChild(head);
+
+    items.forEach(function(o){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v';
+      btn.dataset.i = String(o.i);
+      btn.setAttribute('aria-label', o.v.t + ' — ' + o.v.r);
+
+      const num = document.createElement('span');
+      num.className = 'n';
+      num.textContent = String(o.i + 1);
+
+      const body = document.createElement('span');
+      body.className = 'body';
+      const t = document.createElement('span');
+      t.className = 't';
+      t.textContent = o.v.t;
+      const r = document.createElement('span');
+      r.className = 'r';
+      r.textContent = o.v.r;
+      body.appendChild(t);
+      body.appendChild(r);
+
+      const go = document.createElement('span');
+      go.className = 'go';
+      go.setAttribute('aria-hidden', 'true');
+      go.textContent = '›';
+
+      btn.appendChild(num);
+      btn.appendChild(body);
+      btn.appendChild(go);
+      btn.addEventListener('click', function(){ openPresent(o.i); });
+      sec.appendChild(btn);
+    });
+
+    host.appendChild(sec);
+  });
+})();
+
+/* ---------- projector dialog ---------- */
+const PRESENT = document.getElementById('present');
+const STAGE = document.getElementById('p-stage');
+const INNER = PRESENT.querySelector('.p-inner');
+let current = -1;
+let lastFocus = null;
+
+function showVerse(i){
+  const n = VERSES.length;
+  if(!n) return;
+  current = ((i % n) + n) % n;
+  const v = VERSES[current];
+  const grp = GROUPS[v.g];
+
+  PRESENT.style.setProperty('--a', grp.a);
+  document.getElementById('p-ctx').textContent = grp.name;
+  document.getElementById('p-verse').textContent = v.t;
+  document.getElementById('p-ref').textContent = v.r;
+  document.getElementById('p-pos').innerHTML = '';
+  const pos = document.getElementById('p-pos');
+  const b = document.createElement('b');
+  b.textContent = String(current + 1);
+  pos.appendChild(b);
+  pos.appendChild(document.createTextNode(' / ' + n));
+  document.getElementById('p-bar').style.width = (((current + 1) / n) * 100) + '%';
+
+  INNER.scrollTop = 0;
+  STAGE.classList.remove('swap');
+  void STAGE.offsetWidth;
+  STAGE.classList.add('swap');
+}
+
+function openPresent(i){
+  lastFocus = document.activeElement;
+  showVerse(i);
+  if(!PRESENT.open) PRESENT.showModal();
+}
+
+function closePresent(){
+  if(PRESENT.open) PRESENT.close();
+}
+
+function stepPresent(dir){ showVerse(current + dir); }
+
+PRESENT.addEventListener('click', function(e){ if(e.target === PRESENT) PRESENT.close(); });
+PRESENT.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); stepPresent(1); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); stepPresent(-1); }
+  else if(e.key === 'Home'){ e.preventDefault(); showVerse(0); }
+  else if(e.key === 'End'){ e.preventDefault(); showVerse(VERSES.length - 1); }
+});
+PRESENT.addEventListener('close', function(){
+  if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+});
+</script>
+</body>
+</html>

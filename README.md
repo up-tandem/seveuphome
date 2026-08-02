@@ -16,6 +16,7 @@ Scripture is quoted from ฉบับมาตรฐาน (THSV11).
 | วัฒนธรรมและการศึกษา — culture & study guide | https://up-tandem.github.io/seveuphome/study/culture.html |
 | บทนำ — introduction to Ruth | https://up-tandem.github.io/seveuphome/study/intro.html |
 | เจาะลึก นางรูธ 2:14 — deep dive on Ruth 2:14 | https://up-tandem.github.io/seveuphome/study/ruth-2-14.html |
+| พระสัญญาหนุนใจ — 23 comfort verses | https://up-tandem.github.io/seveuphome/study/verses-comfort.html |
 
 Every page carries a small **← กลับหน้าหลัก** link back to the landing menu.
 
@@ -25,7 +26,7 @@ Every page carries a small **← กลับหน้าหลัก** link bac
 index.html          landing menu
 3d/                 the 3D app (index.html, helpers.js, scenes/, models/, vendor/)
 3d/ruth3d-standalone.html   single-file build with all models embedded
-study/              the four self-contained study pages
+study/              the five self-contained study pages
 ```
 
 ## The 3D story
