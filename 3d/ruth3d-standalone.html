@@ -46,6 +46,8 @@
   .ic{cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     color:var(--ink);border:1px solid transparent;transition:.2s;font-size:16px;user-select:none}
   .ic:hover{border-color:rgba(232,196,106,.5);color:var(--gold)}
+  .ic.muted{color:rgba(243,237,226,.45)}
+  .ic.muted:hover{color:var(--gold)}
   .ic svg{width:17px;height:17px;fill:currentColor}
   #segs{display:flex;gap:6px;align-items:center}
   .seg{position:relative;width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);cursor:pointer;overflow:hidden;transition:.2s}
@@ -57,12 +59,23 @@
   /* hint */
   #hint{position:fixed;right:20px;top:18px;z-index:20;color:rgba(255,255,255,.45);font-size:12px;letter-spacing:.05em;
     text-align:right;line-height:1.7;transition:opacity 1s;pointer-events:none}
-  @media (max-width:720px){ #hint{display:none} #caption{bottom:120px} }
+
+  /* back to hub — stays above the cover so it is reachable at any time */
+  #home{position:fixed;left:16px;top:14px;z-index:45;display:inline-flex;align-items:center;gap:6px;
+    padding:6px 14px;border-radius:999px;font-size:12.5px;text-decoration:none;color:rgba(243,237,226,.6);
+    background:rgba(10,10,14,.4);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(8px);
+    transition:color .2s,border-color .2s,background .2s}
+  #home:hover{color:var(--gold);border-color:rgba(232,196,106,.5);background:rgba(10,10,14,.72)}
+
+  @media (max-width:720px){ #hint{display:none} #caption{bottom:120px}
+    #home{left:10px;top:10px;font-size:11.5px;padding:5px 11px} }
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <div id="veil"></div>
+
+<a id="home" href="../" title="กลับหน้าหลัก">← กลับหน้าหลัก</a>
 
 <div id="cover">
   <div class="kicker">RUTH · นางรูธ</div>
@@ -89,7 +102,7 @@
   <div class="ic" id="c-next" title="ฉากถัดไป"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></div>
   <div id="segs"></div>
   <div id="scene-label"></div>
-  <div class="ic" id="c-mute" title="เสียงประกอบ"><svg viewBox="0 0 24 24"><path id="svg-mute" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4z"/></svg></div>
+  <div class="ic muted" id="c-mute" title="เปิดเสียงประกอบ (M)"><svg viewBox="0 0 24 24"><path id="svg-mute" d="M3 9v6h4l5 5V4L7 9H3zm18.3 1.1l-1.4-1.4L17.5 11l-2.4-2.3-1.4 1.4L16 12.5l-2.3 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4-2.4-2.4 2.4-2.4z"/></svg></div>
   <div class="ic" id="c-full" title="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
 </div>
 
@@ -6105,6 +6118,18 @@
   });
 
   /* ---------- ambient audio (generative, no assets) ---------- */
+  // speaker icon: crossed-out when muted, sound waves when on
+  const MUTE_ICONS = {
+    off: 'M3 9v6h4l5 5V4L7 9H3zm18.3 1.1l-1.4-1.4L17.5 11l-2.4-2.3-1.4 1.4L16 12.5l-2.3 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4-2.4-2.4 2.4-2.4z',
+    on: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4zM19 12a7 7 0 00-5-6.7v2.1A5 5 0 0117 12a5 5 0 01-3 4.6v2.1A7 7 0 0019 12z',
+  };
+  function setMuteIcon(isMuted) {
+    document.getElementById('svg-mute').setAttribute('d', isMuted ? MUTE_ICONS.off : MUTE_ICONS.on);
+    const el = document.getElementById('c-mute');
+    el.title = isMuted ? 'เปิดเสียงประกอบ (M)' : 'ปิดเสียงประกอบ (M)';
+    el.classList.toggle('muted', isMuted);
+  }
+
   const audio = (function () {
     let ctx = null, master = null, nodes = [], muted = true;
     // pentatonic root per scene mood (Hz) — darker scenes lower
@@ -6142,9 +6167,7 @@
         muted = !muted;
         master.gain.setTargetAtTime(muted ? 0 : 0.5, ctx.currentTime, 1.2);
         if (!muted && cur >= 0) this.mood(cur);
-        document.getElementById('svg-mute').setAttribute('d', muted
-          ? 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4z'
-          : 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4zM19 12a7 7 0 00-5-6.7v2.1A5 5 0 0117 12a5 5 0 01-3 4.6v2.1A7 7 0 0019 12z');
+        setMuteIcon(muted);
         return muted;
       },
       isMuted() { return muted; },
@@ -6181,7 +6204,8 @@
     setPlaying(auto);
     goto(0, false);
   }
-  document.getElementById('btn-play').addEventListener('click', () => { audio.toggle(); start(true); });
+  // start silent — the viewer turns sound on with the speaker button or M
+  document.getElementById('btn-play').addEventListener('click', () => { start(true); });
   document.getElementById('btn-manual').addEventListener('click', () => start(false));
 
   // Preload the animated cast, then pre-build scene 1 behind the cover.
